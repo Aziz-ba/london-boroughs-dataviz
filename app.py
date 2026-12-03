@@ -9,16 +9,27 @@ import plotly.express as px
 import streamlit as st
 
 ROOT = pathlib.Path(__file__).resolve().parent
-df = pd.read_csv(ROOT / "data" / "london_boroughs.csv")
+
+
+@st.cache_data
+def load_data():
+    return pd.read_csv(ROOT / "data" / "london_boroughs.csv")
+
+
+df = load_data()
 
 st.set_page_config(page_title="London Boroughs", layout="wide")
-st.title("🏙️ London Boroughs — Population & Density")
+st.title("London Boroughs - Population & Density")
 st.caption("Data: Wikipedia 'List of London boroughs' (2022 population estimates).")
 
 # Filters
 desig = st.sidebar.multiselect("Designation", sorted(df.designation.unique()), default=list(df.designation.unique()))
 metric = st.sidebar.selectbox("Metric", ["population", "density_per_km2", "area_km2"])
 view = df[df.designation.isin(desig)]
+
+if view.empty:
+    st.warning("Select at least one designation.")
+    st.stop()
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Boroughs", len(view))
