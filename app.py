@@ -86,8 +86,8 @@ max_area = df["area_km2"].max()
 max_dens = df["density_per_km2"].max()
 min_dens = df["density_per_km2"].min()
 
-orm_area = view["area_km2"] / max_area
-orm_density = (max_dens - view["density_per_km2"]) / (max_dens - min_dens)
+norm_area = view["area_km2"] / max_area
+norm_density = (max_dens - view["density_per_km2"]) / (max_dens - min_dens)
 view_ranked = view.assign(liveability_score=((norm_area + norm_density) / 2 * 100).round(1))
 
 st.dataframe(
